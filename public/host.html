@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ведущий — Bullshit Bingo</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <!-- Connecting -->
+  <div class="page" id="connectingState">
+    <div class="text-center">
+      <div class="spinner"></div>
+      <p class="text-dim">Создаём комнату...</p>
+    </div>
+  </div>
+
+  <!-- Lobby -->
+  <div class="page hidden" id="lobbyState">
+    <div class="container">
+      <div class="text-center mb-20">
+        <p class="room-code-label">Код комнаты</p>
+        <div class="room-code" id="roomCode">----</div>
+        <p class="text-dim mt-6" style="font-size: 0.85rem;">Поделись кодом с игроками</p>
+        <button class="btn btn-secondary mt-12" id="copyCodeBtn"
+          style="margin: 12px auto 0; display: inline-flex;">
+          Скопировать код
+        </button>
+      </div>
+
+      <div class="card">
+        <div class="flex items-center justify-between mb-16">
+          <div class="section-label" style="margin: 0;">Игроки</div>
+          <span class="text-dim" id="playerCount" style="font-size: 0.82rem;">0 игроков</span>
+        </div>
+        <div class="player-list" id="playerList">
+          <p class="text-dim" style="font-size: 0.85rem;">Ждём игроков...</p>
+        </div>
+        <hr>
+        <button class="btn btn-primary w-full" id="startBtn" disabled>Начать игру</button>
+        <p class="text-dim text-center mt-8" style="font-size: 0.78rem;">Нужен хотя бы 1 игрок</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game (host) -->
+  <div class="page-top hidden" id="gameState">
+    <div class="container-wide" style="width: 100%; max-width: 680px; padding-top: 12px;">
+      <div class="flex items-center justify-between mb-20">
+        <div>
+          <h2>Ведущий</h2>
+          <div class="called-count mt-6">
+            Прозвучало: <strong id="calledCount">0</strong> / 25
+          </div>
+        </div>
+        <div class="text-center">
+          <div class="room-code-label">Код</div>
+          <div class="room-code-sm" id="gameCode">----</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-label">Нажмите «Прозвучало!» когда фраза прозвучала</div>
+        <div class="host-phrases" id="phraseList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Winner overlay -->
+  <div class="overlay hidden" id="winnerOverlay">
+    <div class="winner-card">
+      <div class="winner-emoji">🏆</div>
+      <div class="winner-title">Победитель!</div>
+      <div class="winner-name" id="winnerName">—</div>
+      <div class="winner-time" id="winnerTime"></div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/host.js"></script>
+</body>
+</html>

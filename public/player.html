@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Игрок — Bullshit Bingo</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <!-- Connecting -->
+  <div class="page" id="connectingState">
+    <div class="text-center">
+      <div class="spinner"></div>
+      <p class="text-dim">Подключаемся...</p>
+    </div>
+  </div>
+
+  <!-- Error -->
+  <div class="page hidden" id="errorState">
+    <div class="container text-center">
+      <div style="font-size: 3rem;">😵</div>
+      <h2 class="mt-16" id="errorText">Ошибка подключения</h2>
+      <a href="/" class="btn btn-secondary mt-24" style="display: inline-flex;">← На главную</a>
+    </div>
+  </div>
+
+  <!-- Lobby -->
+  <div class="page-top hidden" id="lobbyState">
+    <div class="container" style="padding-top: 8px;">
+      <div class="flex items-center justify-between mb-20">
+        <div>
+          <h2 id="playerNickname">Игрок</h2>
+          <p class="text-dim mt-6" style="font-size: 0.82rem;">
+            Комната: <span id="lobbyCode" style="color: var(--accent); font-weight: 700; letter-spacing: 0.1em;">----</span>
+          </p>
+        </div>
+        <div class="text-center">
+          <div style="font-size: 1.5rem; font-weight: 900; color: var(--accent);" id="selectedCount">0</div>
+          <div class="room-code-label">выбрано</div>
+        </div>
+      </div>
+
+      <div class="card mb-16">
+        <div class="section-label">Выбери фразы для своей карточки</div>
+        <div class="phrase-bank" id="phraseBank"></div>
+        <p class="text-dim mt-8" style="font-size: 0.75rem;">
+          Не добрал до 25 — карточка дополнится рандомными фразами из банка
+        </p>
+      </div>
+
+      <div class="card mb-16">
+        <div class="section-label">Свои фразы</div>
+        <div class="flex gap-8 mb-12">
+          <input type="text" class="input" id="customInput"
+            placeholder="Добавить свою фразу..."
+            maxlength="60"
+            autocomplete="off">
+          <button class="btn btn-secondary" id="addCustomBtn" style="flex-shrink: 0; padding: 11px 18px;">+</button>
+        </div>
+        <div class="custom-tags" id="customTags">
+          <p class="text-dim" id="noCustomMsg" style="font-size: 0.8rem;">Нет своих фраз</p>
+        </div>
+      </div>
+
+      <button class="btn btn-primary btn-large" id="readyBtn">Готов! →</button>
+    </div>
+  </div>
+
+  <!-- Waiting -->
+  <div class="page hidden" id="waitingState">
+    <div class="container text-center">
+      <div class="spinner"></div>
+      <h2 class="mt-16">Ждём начала</h2>
+      <p class="text-dim mt-8">Ведущий скоро начнёт игру...</p>
+    </div>
+  </div>
+
+  <!-- Game (bingo card) -->
+  <div class="page-top hidden" id="gameState">
+    <div style="width: 100%; max-width: 540px; padding: 16px;">
+      <div class="flex items-center justify-between mb-16">
+        <div>
+          <h2 id="gameNickname">Игрок</h2>
+          <div class="called-count mt-6">
+            Прозвучало: <strong id="calledCountPlayer">0</strong> / 25
+          </div>
+        </div>
+        <button class="btn-bingo" id="bingoBtn" disabled>BINGO</button>
+      </div>
+
+      <div class="bingo-card">
+        <div class="bingo-header">
+          <div class="bingo-letter">B</div>
+          <div class="bingo-letter">I</div>
+          <div class="bingo-letter">N</div>
+          <div class="bingo-letter">G</div>
+          <div class="bingo-letter">O</div>
+        </div>
+        <div class="bingo-grid" id="bingoGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Winner overlay -->
+  <div class="overlay hidden" id="winnerOverlay">
+    <div class="winner-card">
+      <div class="winner-emoji" id="winnerEmoji">🎉</div>
+      <div class="winner-title" id="winnerTitle">Победитель!</div>
+      <div class="winner-name" id="winnerName">—</div>
+      <div class="winner-time" id="winnerTime"></div>
+      <div class="share-box hidden" id="shareBox">
+        <div class="share-label">Поделиться в Threads</div>
+        <div class="share-text" id="shareText"></div>
+        <button class="btn btn-secondary w-full mt-12" id="copyShareBtn">Скопировать</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/player.js"></script>
+</body>
+</html>

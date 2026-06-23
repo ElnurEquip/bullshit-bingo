@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bullshit Bingo</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="page">
+    <div class="container text-center" id="homeView">
+      <div class="mb-20">
+        <h1 class="logo">Bullshit<span class="accent"> Bingo</span></h1>
+        <p class="subtitle">Бюрократические клише на казахском и русском</p>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 12px; max-width: 320px; margin: 0 auto;">
+        <button class="btn btn-primary btn-large" id="createBtn">Создать комнату</button>
+        <button class="btn btn-secondary btn-large" id="joinBtn">Войти по коду</button>
+      </div>
+    </div>
+
+    <div class="container hidden" id="joinView">
+      <div class="text-center mb-20">
+        <h1 class="logo">Bullshit<span class="accent"> Bingo</span></h1>
+      </div>
+      <div class="card">
+        <h2 style="margin-bottom: 16px;">Войти в игру</h2>
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <input type="text" class="input" id="codeInput"
+            placeholder="4-значный код комнаты"
+            maxlength="4"
+            inputmode="numeric"
+            pattern="[0-9]*"
+            autocomplete="off">
+          <input type="text" class="input" id="nameInput"
+            placeholder="Твой никнейм"
+            maxlength="24"
+            autocomplete="off">
+          <p class="text-dim hidden" id="joinError" style="font-size: 0.85rem; color: var(--danger);"></p>
+          <div class="flex gap-8 mt-8">
+            <button class="btn btn-secondary w-full" id="backBtn">Назад</button>
+            <button class="btn btn-primary w-full" id="submitBtn">Войти →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const homeView   = document.getElementById('homeView');
+    const joinView   = document.getElementById('joinView');
+    const createBtn  = document.getElementById('createBtn');
+    const joinBtn    = document.getElementById('joinBtn');
+    const backBtn    = document.getElementById('backBtn');
+    const submitBtn  = document.getElementById('submitBtn');
+    const codeInput  = document.getElementById('codeInput');
+    const nameInput  = document.getElementById('nameInput');
+    const joinError  = document.getElementById('joinError');
+
+    createBtn.addEventListener('click', () => {
+      window.location.href = '/host.html';
+    });
+
+    joinBtn.addEventListener('click', () => {
+      homeView.classList.add('hidden');
+      joinView.classList.remove('hidden');
+      codeInput.focus();
+    });
+
+    backBtn.addEventListener('click', () => {
+      joinView.classList.add('hidden');
+      homeView.classList.remove('hidden');
+      joinError.classList.add('hidden');
+    });
+
+    codeInput.addEventListener('input', () => {
+      codeInput.value = codeInput.value.replace(/\D/g, '');
+    });
+
+    submitBtn.addEventListener('click', submit);
+    nameInput.addEventListener('keypress', e => { if (e.key === 'Enter') submit(); });
+
+    function submit() {
+      const code = codeInput.value.trim();
+      const name = nameInput.value.trim();
+      if (!/^\d{4}$/.test(code)) { showError('Введи 4-значный код'); return; }
+      if (!name) { showError('Введи никнейм'); return; }
+      window.location.href = `/player.html?code=${code}&name=${encodeURIComponent(name)}`;
+    }
+
+    function showError(msg) {
+      joinError.textContent = msg;
+      joinError.classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
